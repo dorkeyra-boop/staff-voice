@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="Noto Sans TC, PingFang TC, sans-serif">
+  <rect width="640" height="380" fill="#eef3fa"/>
+  <!-- sky / ground -->
+  <rect y="0" width="640" height="190" fill="#dcebfb"/>
+  <rect y="190" width="640" height="190" fill="#d9cdb8"/>
+  <line x1="0" y1="190" x2="640" y2="190" stroke="#8a7a60" stroke-width="3"/>
+  <!-- terminal roof (wave) -->
+  <path d="M110 120 Q215 60 320 92 Q425 60 530 120 L530 190 L110 190 Z" fill="#ffffff" stroke="#0a4fa6" stroke-width="3"/>
+  <g stroke="#9fb7dc" stroke-width="2">
+    <line x1="160" y1="110" x2="160" y2="190"/><line x1="220" y1="92" x2="220" y2="190"/><line x1="280" y1="92" x2="280" y2="190"/>
+    <line x1="360" y1="92" x2="360" y2="190"/><line x1="420" y1="92" x2="420" y2="190"/><line x1="480" y1="110" x2="480" y2="190"/>
+  </g>
+  <text x="320" y="150" text-anchor="middle" font-size="22" font-weight="900" fill="#062f66">第三航廈</text>
+  <text x="320" y="174" text-anchor="middle" font-size="13" fill="#5a6782">報到・出境・入境</text>
+  <!-- plane -->
+  <path d="M560 52l40-5 22-27h9l-12 26 27-3 8-10h6l-3 13 3 13h-6l-8-10-27-3 12 26h-9l-22-27-40-5z" fill="#0a4fa6" opacity=".55"/>
+  <!-- car on curb -->
+  <g transform="translate(30,168)"><rect width="46" height="16" rx="5" fill="#ff6b3d"/><circle cx="11" cy="17" r="5" fill="#13203a"/><circle cx="35" cy="17" r="5" fill="#13203a"/></g>
+  <text x="54" y="160" text-anchor="middle" font-size="12" fill="#13203a">開車進來</text>
+  <!-- ramp -->
+  <path d="M80 190 L130 250" stroke="#ff6b3d" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+  <!-- underground levels -->
+  <rect x="110" y="215" width="420" height="68" rx="6" fill="#ffffff" stroke="#0a4fa6" stroke-width="2"/>
+  <rect x="110" y="295" width="420" height="68" rx="6" fill="#ffffff" stroke="#0a4fa6" stroke-width="2"/>
+  <text x="126" y="236" font-size="14" font-weight="700" fill="#0a4fa6">地下停車場</text>
+  <text x="126" y="316" font-size="14" font-weight="700" fill="#0a4fa6">地下停車場</text>
+  <g fill="#7f93b8">
+    <rect x="140" y="252" width="34" height="14" rx="4"/><rect x="190" y="252" width="34" height="14" rx="4"/><rect x="240" y="252" width="34" height="14" rx="4"/>
+    <rect x="370" y="252" width="34" height="14" rx="4"/><rect x="420" y="252" width="34" height="14" rx="4"/><rect x="470" y="252" width="34" height="14" rx="4"/>
+    <rect x="140" y="332" width="34" height="14" rx="4"/><rect x="190" y="332" width="34" height="14" rx="4"/><rect x="240" y="332" width="34" height="14" rx="4"/>
+    <rect x="370" y="332" width="34" height="14" rx="4"/><rect x="420" y="332" width="34" height="14" rx="4"/><rect x="470" y="332" width="34" height="14" rx="4"/>
+  </g>
+  <!-- elevator up to terminal -->
+  <rect x="300" y="200" width="40" height="160" rx="6" fill="#ff6b3d" opacity=".9"/>
+  <path d="M320 205 l-10 14 h20 z" fill="#fff"/>
+  <text x="320" y="283" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" transform="rotate(-90 320 283)">直通航廈</text>
+  <text x="620" y="372" text-anchor="end" font-size="11" fill="#5a6782">示意圖，非實際設計</text>
+</svg>

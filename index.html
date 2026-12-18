@@ -52,6 +52,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--sky)}
 .other{margin-top:8px;display:none}
 .other.on{display:block}
 .q.hide{display:none}
+.fig{margin:0 0 12px}.fig img{display:block;width:100%;height:auto;border-radius:12px;background:#0b1a33}.fig figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 .rec{display:flex;flex-direction:column;gap:8px}
 .recbtn{background:var(--sky);display:flex;align-items:center;justify-content:center;gap:10px}
 .recbtn.on{background:#c0321a;animation:pulse 1.2s infinite}
@@ -126,9 +127,9 @@ const Q = [
   {id:'p4like', when:'park', t:'有沒有哪個地方，讓你覺得「這裡做得不錯」？', open:true, ph:'一個小地方也可以'},
   {id:'dropbad', when:'nopark', t:'上次你去機場搭飛機、或接送家人朋友時，最煩的是什麼？', open:true, ph:'例如：在航廈門口被催、接機一直繞圈、找不到人…'},
   {id:'p4voice', when:'any', t:'你有聽過旅客或親友，說過第二航廈停車場哪些好話或抱怨嗎？', open:true, opt:true, ph:'聽來的也算'},
-  {sec:'t3', k:'第二部分', t:'第三航廈：你的想像', d:'第三航廈地下會有全新的停車場。先看一段影片，再告訴我們你的想法。'},
+  {sec:'t3', k:'第二部分', t:'第三航廈：你的想像', d:'第三航廈地下會有全新的停車場。先看看它長什麼樣子，再告訴我們你的想法。'},
   {vid:true},
-  {id:'t3wish', t:'看完影片，想像你要從第三航廈出國。你希望地下停車場有什麼、能幫你做什麼？', open:true, ph:'天馬行空都可以：國外看過的、你一直希望有的、家人朋友抱怨過的…'},
+  {id:'t3wish', t:'想像你要從第三航廈出國，開車停在航廈地下。你希望地下停車場有什麼、能幫你做什麼？', open:true, ph:'天馬行空都可以：國外看過的、你一直希望有的、家人朋友抱怨過的…'},
   {id:'t3risk', t:'依你的工作經驗，第三航廈新停車場最可能出問題的地方是？', open:true, opt:true, ph:'例如：尖峰時段、動線、系統、人力…'},
   {sec:'lucky', k:'最後', t:'填完有機會抽獎', d:'想參加抽獎就留下名字，不想留也沒關係，問卷一樣有效。'},
   {id:'lucky', t:'你的大名或綽號（同事認得出是你就好）', open:true, opt:true, short:true, ph:'例如：阿C、小潔、莉莉'}
@@ -138,7 +139,7 @@ const $ = id => document.getElementById(id);
 
 $('qs').innerHTML = Q.map(q => {
   if (q.tip) return '<p class="mic">🎙 這份問卷用「講」的就好：每題按紅色按鈕開始錄音，講完再按一次停止，可以重錄。第一次會問你能不能用麥克風，請按「允許」。</p>';
-  if (q.vid) { const v = encodeURIComponent(CFG.video || ''); return v ? `<section class="q"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${v}?playsinline=1&rel=0" title="第三航廈影片" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="vlink" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">影片播不出來？點這裡用 YouTube 開啟</a></section>` : ''; }
+  if (q.vid) return `<section class="q"><figure class="fig"><img src="t3.jpg" alt="興建中的第三航廈夜景" loading="lazy"><figcaption>興建中的第三航廈（2026 年 5 月）｜照片：4300streetcar，CC BY 4.0，經 Wikimedia Commons</figcaption></figure><figure class="fig"><img src="t3-parking.svg" alt="第三航廈地下停車場示意圖：開車下到地下停車場，搭電梯直通航廈" loading="lazy"><figcaption>想像一下：開車直接下到航廈地下停好，搭電梯就到報到大廳（示意圖）</figcaption></figure></section>`;
   if (q.sec) return `<div class="sec ${q.sec}"><span class="k">${esc(q.k)}</span><h2>${esc(q.t)}</h2><p>${esc(q.d)}</p></div>`;
   const head = `<h2>${q.n ? `<span>${q.n}</span>` : ''}${esc(q.t)}${q.opt ? '<em class="opt">選填</em>' : ''}</h2>${q.h ? `<p class="hint">${q.multi ? `<span class="cnt" id="cnt-${q.id}">0/${q.multi}</span>` : ''}${esc(q.h)}</p>` : ''}`;
   if (q.short) return `<section class="q" id="box-${q.id}">${head}<input type="text" id="${q.id}" maxlength="40" placeholder="${esc(q.ph)}"></section>`;
