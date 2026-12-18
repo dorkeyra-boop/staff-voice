@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>我們的桃機，從你開始守護</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#0a4fa6;--deep:#062f66;--sun:#ff6b3d;--bg:#eef3fa;--ink:#13203a;--mute:#5a6782;--line:#d5deec}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(160deg,var(--sky),var(--deep));color:#fff;padding:36px 20px 64px;position:relative;overflow:hidden}
+header svg{position:absolute;right:-30px;bottom:-10px;width:260px;opacity:.18}
+.wrap{max-width:640px;margin:0 auto;position:relative}
+.tag{display:inline-block;background:var(--sun);color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px}
+h1{font-size:clamp(32px,9vw,46px);line-height:1.1;font-weight:900;margin:14px 0 12px}
+header p{margin:0 0 6px;color:#dbe7fb;overflow-wrap:anywhere}
+header b{color:#fff}
+main{max-width:640px;margin:-40px auto 0;padding:0 14px 40px;position:relative}
+.q{background:#fff;border-radius:18px;padding:20px 18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(6,47,102,.08)}
+.q h2{font-size:19px;line-height:1.4;margin:0 0 4px}
+.q h2 span{color:var(--sun);margin-right:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opts label{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;line-height:1.35;padding:10px 14px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-size:16px;transition:border-color .15s,background .15s}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #9fb0cc;background:#fff}
+.multi label::before{border-radius:6px}
+.opts label small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:2px}
+.opts label:has(input:disabled){opacity:.45;cursor:not-allowed}
+.cnt{float:right;font-size:13px;font-weight:700;color:var(--sky)}
+.opts label:has(input:checked){border-color:var(--sky);background:#e8f0fc;font-weight:700}
+.opts label:has(input:checked)::before{border:7px solid var(--sky)}
+.opts label:has(input:focus-visible){outline:3px solid var(--sun);outline-offset:2px}
+.two{grid-template-columns:1fr 1fr}
+.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.five label{flex-direction:column;justify-content:center;gap:4px;padding:10px 2px;font-size:13px;text-align:center;min-height:72px}
+.five label b{font-size:20px;line-height:1}
+.five label::before{display:none}
+.sec{color:var(--ink);margin:26px 4px 12px}
+.sec .k{display:inline-block;background:var(--sky);color:#fff;font-weight:700;font-size:14px;padding:3px 12px;border-radius:99px}
+.sec.t3 .k{background:var(--sun)}
+.sec h2{font-size:24px;line-height:1.25;margin:8px 0 4px;font-weight:900}
+.sec p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:380px){.two{grid-template-columns:1fr}}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--sky)}
+.other{margin-top:8px;display:none}
+.other.on{display:block}
+.q.hide{display:none}
+.rec{display:flex;flex-direction:column;gap:8px}
+.recbtn{background:var(--sky);display:flex;align-items:center;justify-content:center;gap:10px}
+.recbtn.on{background:#c0321a;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.75}}
+.recbtn .t{font-variant-numeric:tabular-nums;font-weight:500}
+.recok{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.recok audio{flex:1 1 200px;height:40px}
+.sm{width:auto;min-height:40px;font-size:15px;padding:0 14px;background:#fff;color:var(--sky);border:2px solid var(--sky)}
+.typ{font-size:14px;color:var(--mute);background:none;border:0;min-height:0;width:auto;padding:4px 0;text-decoration:underline;font-weight:500;align-self:flex-start}
+.typ:focus-visible{outline:2px solid var(--sky)}
+.q textarea.hide{display:none}
+.vid{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:4px 0 8px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vlink{font-size:14px;color:var(--sky)}
+.mic{background:#fff4ef;border-radius:12px;padding:10px 14px;color:var(--ink);font-size:15px;margin:0 4px 14px}
+.q.miss{box-shadow:0 0 0 3px var(--sun)}
+.opt{font-size:13px;font-weight:500;color:var(--mute);background:var(--bg);border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+button{font:inherit;font-weight:700;font-size:18px;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--sun);color:#fff;cursor:pointer}
+button:disabled{opacity:.6}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.err{color:#c0321a;font-weight:700;text-align:center;min-height:1.6em;margin:8px 0 0}
+.bar{position:sticky;top:0;z-index:5;height:6px;background:rgba(255,255,255,.4)}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+.note{color:var(--mute);font-size:14px;text-align:center;margin-top:14px}
+#done{display:none;text-align:center;padding:40px 20px}
+#done h2{font-size:28px;margin:8px 0}
+#done .big{font-size:64px;line-height:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><i id="prog"></i></div>
+<header>
+  <div class="wrap">
+    <span class="tag">日月亭 全員參與</span>
+    <h1>我們的桃機，<br>從你開始守護</h1>
+    <p>第三航廈 2027 年底啟用，地下有全新停車場，日月亭要拿下這個標案。</p>
+    <p>你也是旅客，你的想法最真實。</p>
+    <p><b>約 5 分鐘・不記名・用講的就好・填完可抽獎｜12/25（五）前</b></p>
+  </div>
+  <svg viewBox="0 0 200 120" aria-hidden="true"><path fill="#fff" d="M10 70l70-8 40-50h16l-22 48 50-6 14-18h10l-6 24 6 24h-10l-14-18-50-6 22 48h-16l-40-50-70-8z"/></svg>
+</header>
+
+<main>
+  <form id="f" novalidate>
+    <div id="qs"></div>
+    <button id="go" type="submit">送出，守護我們的桃機</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="note">錄音和回覆只給第三航廈提案小組內部彙整使用，除非你自願留名抽獎，不會記錄姓名、電話或帳號。<br>這是公司內部問卷，請不要截圖或轉傳到公司以外。</p>
+  </form>
+  <div id="done" class="q">
+    <div class="big">✈︎</div>
+    <h2>謝謝你，收到了！</h2>
+    <p>你的經驗和想法，都會放進這次的提案裡。<br>也邀請你把問卷轉給公司同事（請勿外傳）。</p>
+  </div>
+</main>
+
+<script>
+{
+const CFG = {"dept": ["29 歲以下", "30–39 歲", "40–49 歲", "50–59 歲", "60 歲以上"], "who": ["停機場停車場", "停外圍停車場（接駁）", "開車接送家人朋友", "搭捷運、客運、計程車或其他"], "p4use": ["常停", "停過幾次", "沒停過，但常聽旅客說", "沒什麼接觸"], "p4rate": ["很不滿意", "不太滿意", "普通", "滿意", "很滿意"], "video": "QTZ-nYz5rCY"};
+// Apps Script 網頁應用程式的網址（/exec），回覆與錄音都送到這裡
+const API = 'https://script.google.com/macros/s/AKfycby_54rawk684MBNDjzbv-BKgxhWtum0H4eXZtPAqi-iOm_UB9P-7ppqaaa5HI7N7x-h9w/exec';
+const MAXSEC = 180;
+const Q = [
+  {id:'dept', t:'你的年齡層？', o:CFG.dept, two:true},
+  {id:'who', t:'你自己出國時，通常怎麼到機場？', o:CFG.who},
+  {tip:true},
+  {sec:'p4', k:'第一部分', t:'第二航廈停車場：說說你的經驗', d:'日月亭目前經營的停車場。用旅客的眼睛，說真話就好。'},
+  {id:'p4use', t:'你自己停過第二航廈停車場嗎？', h:'選完後，下面會出現適合你的題目', o:CFG.p4use},
+  {id:'p4rate', when:'park', t:'以旅客身分，你對第二航廈停車場的整體感受？', o:CFG.p4rate, five:true},
+  {id:'p4bad', when:'park', t:'回想你停第二航廈停車場的經驗，最煩、最卡的一次是什麼狀況？', open:true, ph:'例如：哪一天、在哪裡、發生什麼事、你當下的感覺…'},
+  {id:'p4like', when:'park', t:'有沒有哪個地方，讓你覺得「這裡做得不錯」？', open:true, ph:'一個小地方也可以'},
+  {id:'dropbad', when:'nopark', t:'上次你去機場搭飛機、或接送家人朋友時，最煩的是什麼？', open:true, ph:'例如：在航廈門口被催、接機一直繞圈、找不到人…'},
+  {id:'p4voice', when:'any', t:'你有聽過旅客或親友，說過第二航廈停車場哪些好話或抱怨嗎？', open:true, opt:true, ph:'聽來的也算'},
+  {sec:'t3', k:'第二部分', t:'第三航廈：你的想像', d:'第三航廈地下會有全新的停車場。先看一段影片，再告訴我們你的想法。'},
+  {vid:true},
+  {id:'t3wish', t:'看完影片，想像你要從第三航廈出國。你希望地下停車場有什麼、能幫你做什麼？', open:true, ph:'天馬行空都可以：國外看過的、你一直希望有的、家人朋友抱怨過的…'},
+  {id:'t3risk', t:'依你的工作經驗，第三航廈新停車場最可能出問題的地方是？', open:true, opt:true, ph:'例如：尖峰時段、動線、系統、人力…'},
+  {sec:'lucky', k:'最後', t:'填完有機會抽獎', d:'想參加抽獎就留下名字，不想留也沒關係，問卷一樣有效。'},
+  {id:'lucky', t:'你的大名或綽號（同事認得出是你就好）', open:true, opt:true, short:true, ph:'例如：阿C、小潔、莉莉'}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+$('qs').innerHTML = Q.map(q => {
+  if (q.tip) return '<p class="mic">🎙 這份問卷用「講」的就好：每題按紅色按鈕開始錄音，講完再按一次停止，可以重錄。第一次會問你能不能用麥克風，請按「允許」。</p>';
+  if (q.vid) { const v = encodeURIComponent(CFG.video || ''); return v ? `<section class="q"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${v}?playsinline=1&rel=0" title="第三航廈影片" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="vlink" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">影片播不出來？點這裡用 YouTube 開啟</a></section>` : ''; }
+  if (q.sec) return `<div class="sec ${q.sec}"><span class="k">${esc(q.k)}</span><h2>${esc(q.t)}</h2><p>${esc(q.d)}</p></div>`;
+  const head = `<h2>${q.n ? `<span>${q.n}</span>` : ''}${esc(q.t)}${q.opt ? '<em class="opt">選填</em>' : ''}</h2>${q.h ? `<p class="hint">${q.multi ? `<span class="cnt" id="cnt-${q.id}">0/${q.multi}</span>` : ''}${esc(q.h)}</p>` : ''}`;
+  if (q.short) return `<section class="q" id="box-${q.id}">${head}<input type="text" id="${q.id}" maxlength="40" placeholder="${esc(q.ph)}"></section>`;
+  if (q.open) return `<section class="q${q.when ? ' hide' : ''}" id="box-${q.id}">${head}<p class="hint">${esc(q.ph)}</p><div class="rec" id="rec-${q.id}"></div><button type="button" class="typ" data-typ="${q.id}">不方便講話？改用打字</button><textarea id="${q.id}" class="hide" maxlength="1000" placeholder="打在這裡"></textarea></section>`;
+  const opts = q.o.concat(q.other ? ['其他'] : []).map((o, i) =>
+    `<label><input type="${q.multi ? 'checkbox' : 'radio'}" name="${q.id}" id="${q.id}-${i}" value="${esc(o)}">${q.five ? `<b>${i + 1}</b>` : ''}<span>${esc(o)}${CFG.desc && CFG.desc[o] ? `<small>${esc(CFG.desc[o])}</small>` : ''}</span></label>`).join('');
+  const other = q.other ? `<input type="text" class="other" id="${q.id}x" maxlength="200" placeholder="請寫下你的想法">` : '';
+  return `<section class="q${q.when ? ' hide' : ''}" id="box-${q.id}">${head}<div class="opts${q.two ? ' two' : ''}${q.five ? ' five' : ''}${q.multi ? ' multi' : ''}">${opts}</div>${other}</section>`;
+}).join('');
+
+const QS = Q.filter(q => q.id);
+const parked = () => ['常停', '停過幾次'].indexOf(val('p4use')) >= 0;
+const shown = q => !q.when || (!!val('p4use') && (q.when === 'any' || (q.when === 'park') === parked()));
+const need = () => QS.filter(q => !q.open && shown(q));
+function branch() { QS.forEach(q => { if (q.when) $('box-' + q.id).classList.toggle('hide', !shown(q)); }); }
+const val = id => [...document.querySelectorAll(`input[name="${id}"]:checked`)].map(e => e.value).join('｜');
+const has = (id, v) => val(id).split('｜').indexOf(v) >= 0;
+
+function progress() {
+  const N = need(); const n = N.filter(q => val(q.id)).length;
+  $('prog').style.width = (n / N.length * 100) + '%';
+}
+$('f').addEventListener('change', e => {
+  const q = e.target.name;
+  if (!q) return;
+  $('box-' + q).classList.remove('miss');
+  const def = QS.find(d => d.id === q);
+  if (def && def.multi) {
+    const n = document.querySelectorAll(`input[name="${q}"]:checked`).length;
+    document.querySelectorAll(`input[name="${q}"]`).forEach(i => { i.disabled = !i.checked && n >= def.multi; });
+    $('cnt-' + q).textContent = n + '/' + def.multi;
+  }
+  const x = $(q + 'x');
+  if (x) { const on = has(q, '其他'); x.classList.toggle('on', on); if (on && e.target.value === '其他' && e.target.checked) x.focus(); }
+  if (q === 'p4use') branch();
+  progress();
+});
+
+// ---- 錄音 ----
+const clips = {}; let recording = null;
+const canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+const mimeOf = () => ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+const mmss = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+const b64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = no; r.readAsDataURL(blob); });
+function drawRec(id) {
+  const box = $('rec-' + id); if (!box) return;
+  if (!canRec) { box.innerHTML = '<p class="hint">這支手機的瀏覽器不支援錄音，請直接打字。</p>'; $(id).classList.remove('hide'); box.nextElementSibling.style.display = 'none'; return; }
+  if (recording && recording.id === id) { box.innerHTML = `<button type="button" class="recbtn on" data-stop="${id}">⏹ 講完了，按這裡停止 <span class="t" id="t-${id}">0:00</span></button>`; return; }
+  if (clips[id]) { box.innerHTML = `<div class="recok"><audio controls preload="metadata" src="${clips[id].url}"></audio><button type="button" class="sm" data-rec="${id}">重錄</button><button type="button" class="sm" data-del="${id}">刪除</button></div><p class="hint" style="margin:0">✓ 已錄好 ${mmss(clips[id].sec)}，送出時會一起上傳</p>`; return; }
+  box.innerHTML = `<button type="button" class="recbtn" data-rec="${id}">🎙 按這裡開始錄音</button>`;
+}
+function startRec(id) {
+  if (recording) stopRec();
+  navigator.mediaDevices.getUserMedia({audio: true}).then(stream => {
+    const mime = mimeOf();
+    const mr = mime ? new MediaRecorder(stream, {mimeType: mime}) : new MediaRecorder(stream);
+    const parts = []; const t0 = Date.now();
+    recording = {id, mr, stream, t0, tick: setInterval(() => { const s = Math.round((Date.now() - t0) / 1000); const t = $('t-' + id); if (t) t.textContent = mmss(s); if (s >= MAXSEC) stopRec(); }, 500)};
+    mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+    mr.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(parts, {type: (mr.mimeType || mime || 'audio/webm').split(';')[0]});
+      if (clips[id]) URL.revokeObjectURL(clips[id].url);
+      if (blob.size) { blob.url = URL.createObjectURL(blob); blob.sec = Math.max(1, Math.round((Date.now() - t0) / 1000)); clips[id] = blob; }
+      drawRec(id); $('box-' + id).classList.remove('miss');
+    };
+    mr.start(1000); drawRec(id);
+  }).catch(() => {
+    $('err').textContent = '';
+    $('rec-' + id).innerHTML = '<p class="hint">沒有拿到麥克風權限。可以到手機設定允許瀏覽器使用麥克風，或按下面改用打字。</p><button type="button" class="recbtn" data-rec="' + id + '">🎙 再試一次</button>';
+  });
+}
+function stopRec() { if (!recording) return; const r = recording; recording = null; clearInterval(r.tick); try { r.mr.stop(); } catch (x) { r.stream.getTracks().forEach(t => t.stop()); drawRec(r.id); } }
+QS.filter(q => q.open && !q.short).forEach(q => drawRec(q.id));
+$('qs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.rec) startRec(b.dataset.rec);
+  else if (b.dataset.stop) stopRec();
+  else if (b.dataset.del) { URL.revokeObjectURL(clips[b.dataset.del].url); delete clips[b.dataset.del]; drawRec(b.dataset.del); }
+  else if (b.dataset.typ) { const t = $(b.dataset.typ); t.classList.toggle('hide'); b.textContent = t.classList.contains('hide') ? '不方便講話？改用打字' : '收起打字框'; if (!t.classList.contains('hide')) t.focus(); }
+});
+
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const miss = need().filter(q => !val(q.id));
+  miss.forEach(q => $('box-' + q.id).classList.add('miss'));
+  if (miss.length) {
+    $('err').textContent = '還有 ' + miss.length + ' 題沒選喔';
+    $('box-' + miss[0].id).scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  const a = {audio:{}};
+  QS.forEach(q => { if (!shown(q)) return; a[q.id] = q.open ? $(q.id).value : val(q.id); });
+  if (recording) { $('err').textContent = '還有一題正在錄音，請先按停止'; return; }
+  $('go').disabled = true; $('go').textContent = '上傳中，請不要關掉頁面…'; $('err').textContent = '';
+  const ids = QS.filter(q => q.open && shown(q) && clips[q.id]).map(q => q.id);
+  Promise.all(ids.map(id => b64(clips[id]).then(d => { a.audio[id] = {mime: clips[id].type, data: d}; })))
+    .then(() => fetch(API, {method:'POST', body: JSON.stringify(a)}))
+    .then(r => r.json())
+    .then(r => {
+      if (!r.ok) throw new Error(r.error || '伺服器沒收到');
+      $('f').style.display = 'none'; $('done').style.display = 'block';
+      $('prog').style.width = '100%'; window.scrollTo(0, 0);
+    })
+    .catch(err => {
+      $('go').disabled = false; $('go').textContent = '送出，守護我們的桃機';
+      $('err').textContent = '沒送出去：' + (err && err.message || '請檢查網路再試一次');
+    });
+});
+}
+</script>
+</body>
+</html>
