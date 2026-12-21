@@ -115,7 +115,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 const CFG = {"dept": ["24 歲以下", "25–29 歲", "30–39 歲", "40–49 歲", "50–59 歲", "60 歲以上"], "who": ["停機場停車場", "停外圍停車場（接駁）", "開車接送家人朋友", "搭捷運、客運、計程車或其他"], "p4use": ["常停", "停過幾次", "沒停過，但常聽旅客說", "沒什麼接觸"], "p4rate": ["很不滿意", "不太滿意", "普通", "滿意", "很滿意"], "video": "QTZ-nYz5rCY"};
 // Apps Script 網頁應用程式的網址（/exec），回覆與錄音都送到這裡
 const API = 'https://script.google.com/macros/s/AKfycby_54rawk684MBNDjzbv-BKgxhWtum0H4eXZtPAqi-iOm_UB9P-7ppqaaa5HI7N7x-h9w/exec';
-const MAXSEC = 180;
+const MAXSEC = 180, MINSEC = 10, MINCHR = 15;
 const Q = [
   {id:'dept', t:'你的年齡層？', o:CFG.dept, two:true},
   {id:'who', t:'你自己出國時，通常怎麼到機場？', o:CFG.who},
@@ -143,7 +143,7 @@ $('qs').innerHTML = Q.map(q => {
   if (q.sec) return `<div class="sec ${q.sec}"><span class="k">${esc(q.k)}</span><h2>${esc(q.t)}</h2><p>${esc(q.d)}</p></div>`;
   const head = `<h2>${q.n ? `<span>${q.n}</span>` : ''}${esc(q.t)}${q.opt ? '<em class="opt">選填</em>' : ''}</h2>${q.h ? `<p class="hint">${q.multi ? `<span class="cnt" id="cnt-${q.id}">0/${q.multi}</span>` : ''}${esc(q.h)}</p>` : ''}`;
   if (q.short) return `<section class="q" id="box-${q.id}">${head}<input type="text" id="${q.id}" maxlength="40" placeholder="${esc(q.ph)}"></section>`;
-  if (q.open) return `<section class="q${q.when ? ' hide' : ''}" id="box-${q.id}">${head}<p class="hint">${esc(q.ph)}</p><div class="rec" id="rec-${q.id}"></div><button type="button" class="typ" data-typ="${q.id}">不方便講話？改用打字</button><textarea id="${q.id}" class="hide" maxlength="1000" placeholder="打在這裡"></textarea></section>`;
+  if (q.open) return `<section class="q${q.when ? ' hide' : ''}" id="box-${q.id}">${head}<p class="hint">${esc(q.ph)}</p>${q.opt ? '' : `<p class="hint min">至少講 ${MINSEC} 秒或打 ${MINCHR} 個字。多講一點細節，例如是什麼時候、在哪裡、後來怎麼解決的。</p>`}<div class="rec" id="rec-${q.id}"></div><button type="button" class="typ" data-typ="${q.id}">不方便講話？改用打字</button><textarea id="${q.id}" class="hide" maxlength="1000" placeholder="打在這裡"></textarea></section>`;
   const opts = q.o.concat(q.other ? ['其他'] : []).map((o, i) =>
     `<label><input type="${q.multi ? 'checkbox' : 'radio'}" name="${q.id}" id="${q.id}-${i}" value="${esc(o)}">${q.five ? `<b>${i + 1}</b>` : ''}<span>${esc(o)}${CFG.desc && CFG.desc[o] ? `<small>${esc(CFG.desc[o])}</small>` : ''}</span></label>`).join('');
   const other = q.other ? `<input type="text" class="other" id="${q.id}x" maxlength="200" placeholder="請寫下你的想法">` : '';
@@ -188,7 +188,7 @@ function drawRec(id) {
   const box = $('rec-' + id); if (!box) return;
   if (!canRec) { box.innerHTML = '<p class="hint">這支手機的瀏覽器不支援錄音，請直接打字。</p>'; $(id).classList.remove('hide'); box.nextElementSibling.style.display = 'none'; return; }
   if (recording && recording.id === id) { box.innerHTML = `<button type="button" class="recbtn on" data-stop="${id}">⏹ 講完了，按這裡停止 <span class="t" id="t-${id}">0:00</span></button>`; return; }
-  if (clips[id]) { box.innerHTML = `<div class="recok"><audio controls preload="metadata" src="${clips[id].url}"></audio><button type="button" class="sm" data-rec="${id}">重錄</button><button type="button" class="sm" data-del="${id}">刪除</button></div><p class="hint" style="margin:0">✓ 已錄好 ${mmss(clips[id].sec)}，送出時會一起上傳</p>`; return; }
+  if (clips[id]) { box.innerHTML = `<div class="recok"><audio controls preload="metadata" src="${clips[id].url}"></audio><button type="button" class="sm" data-rec="${id}">重錄</button><button type="button" class="sm" data-del="${id}">刪除</button></div>${clips[id].sec < MINSEC && !QS.find(q => q.id === id).opt ? `<p class="hint" style="margin:0;color:#c0392b">這段只有 ${mmss(clips[id].sec)}，至少要 ${MINSEC} 秒，請按「重錄」多講一點</p>` : `<p class="hint" style="margin:0">✓ 已錄好 ${mmss(clips[id].sec)}，送出時會一起上傳</p>`}`; return; }
   box.innerHTML = `<button type="button" class="recbtn" data-rec="${id}">🎙 按這裡開始錄音</button>`;
 }
 function startRec(id) {
@@ -224,10 +224,12 @@ $('qs').addEventListener('click', e => {
 
 $('f').addEventListener('submit', e => {
   e.preventDefault();
-  const miss = need().filter(q => !val(q.id));
+  if (recording) { $('err').textContent = '還有一題正在錄音，請先按停止'; return; }
+  const short = q => !(clips[q.id] && clips[q.id].sec >= MINSEC) && $(q.id).value.trim().length < MINCHR;
+  const miss = need().filter(q => !val(q.id)).concat(QS.filter(q => q.open && !q.opt && shown(q) && short(q)));
   miss.forEach(q => $('box-' + q.id).classList.add('miss'));
   if (miss.length) {
-    $('err').textContent = '還有 ' + miss.length + ' 題沒選喔';
+    $('err').textContent = '還有 ' + miss.length + ' 題沒完成喔（每題至少講 ' + MINSEC + ' 秒或打 ' + MINCHR + ' 個字）';
     $('box-' + miss[0].id).scrollIntoView({behavior:'smooth', block:'center'});
     return;
   }
