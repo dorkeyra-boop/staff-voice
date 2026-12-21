@@ -63,11 +63,12 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--sky)}
 .sm{width:auto;min-height:40px;font-size:15px;padding:0 14px;background:#fff;color:var(--sky);border:2px solid var(--sky)}
 .typ{font-size:14px;color:var(--mute);background:none;border:0;min-height:0;width:auto;padding:4px 0;text-decoration:underline;font-weight:500;align-self:flex-start}
 .typ:focus-visible{outline:2px solid var(--sky)}
-.q textarea.hide{display:none}
+.q textarea.hide,.cntd.hide{display:none}
 .vid{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:4px 0 8px}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vlink{font-size:14px;color:var(--sky)}
 .mic{background:#fff4ef;border-radius:12px;padding:10px 14px;color:var(--ink);font-size:15px;margin:0 4px 14px}
+.cntd{margin:6px 2px 0;font-size:14px;font-weight:700;color:#c0392b;text-align:right}.cntd.ok{color:#1e8449}
 .q.miss{box-shadow:0 0 0 3px var(--sun)}
 .opt{font-size:13px;font-weight:500;color:var(--mute);background:var(--bg);border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:2px}
 button{font:inherit;font-weight:700;font-size:18px;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--sun);color:#fff;cursor:pointer}
@@ -143,7 +144,7 @@ $('qs').innerHTML = Q.map(q => {
   if (q.sec) return `<div class="sec ${q.sec}"><span class="k">${esc(q.k)}</span><h2>${esc(q.t)}</h2><p>${esc(q.d)}</p></div>`;
   const head = `<h2>${q.n ? `<span>${q.n}</span>` : ''}${esc(q.t)}${q.opt ? '<em class="opt">選填</em>' : ''}</h2>${q.h ? `<p class="hint">${q.multi ? `<span class="cnt" id="cnt-${q.id}">0/${q.multi}</span>` : ''}${esc(q.h)}</p>` : ''}`;
   if (q.short) return `<section class="q" id="box-${q.id}">${head}<input type="text" id="${q.id}" maxlength="40" placeholder="${esc(q.ph)}"></section>`;
-  if (q.open) return `<section class="q${q.when ? ' hide' : ''}" id="box-${q.id}">${head}<p class="hint">${esc(q.ph)}</p>${q.opt ? '' : `<p class="hint min">至少講 ${MINSEC} 秒或打 ${MINCHR} 個字。多講一點細節，例如是什麼時候、在哪裡、後來怎麼解決的。</p>`}<div class="rec" id="rec-${q.id}"></div><button type="button" class="typ" data-typ="${q.id}">不方便講話？改用打字</button><textarea id="${q.id}" class="hide" maxlength="1000" placeholder="打在這裡"></textarea></section>`;
+  if (q.open) return `<section class="q${q.when ? ' hide' : ''}" id="box-${q.id}">${head}<p class="hint">${esc(q.ph)}</p>${q.opt ? '' : `<p class="hint min">至少講 ${MINSEC} 秒或打 ${MINCHR} 個字。多講一點細節，例如是什麼時候、在哪裡、後來怎麼解決的。</p>`}<div class="rec" id="rec-${q.id}"></div><button type="button" class="typ" data-typ="${q.id}">不方便講話？改用打字</button><textarea id="${q.id}" class="hide" maxlength="1000" placeholder="打在這裡"></textarea>${q.opt ? '' : `<p class="cntd hide" id="c-${q.id}">還差 ${MINCHR} 個字</p>`}</section>`;
   const opts = q.o.concat(q.other ? ['其他'] : []).map((o, i) =>
     `<label><input type="${q.multi ? 'checkbox' : 'radio'}" name="${q.id}" id="${q.id}-${i}" value="${esc(o)}">${q.five ? `<b>${i + 1}</b>` : ''}<span>${esc(o)}${CFG.desc && CFG.desc[o] ? `<small>${esc(CFG.desc[o])}</small>` : ''}</span></label>`).join('');
   const other = q.other ? `<input type="text" class="other" id="${q.id}x" maxlength="200" placeholder="請寫下你的想法">` : '';
@@ -182,12 +183,13 @@ $('f').addEventListener('change', e => {
 const clips = {}; let recording = null;
 const canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
 const mimeOf = () => ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+const tlabel = (id, s) => QS.find(q => q.id === id).opt ? mmss(s) : (s < MINSEC ? s + ' / ' + MINSEC + ' 秒' : mmss(s) + ' ✓ 夠了');
 const mmss = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
 const b64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = no; r.readAsDataURL(blob); });
 function drawRec(id) {
   const box = $('rec-' + id); if (!box) return;
   if (!canRec) { box.innerHTML = '<p class="hint">這支手機的瀏覽器不支援錄音，請直接打字。</p>'; $(id).classList.remove('hide'); box.nextElementSibling.style.display = 'none'; return; }
-  if (recording && recording.id === id) { box.innerHTML = `<button type="button" class="recbtn on" data-stop="${id}">⏹ 講完了，按這裡停止 <span class="t" id="t-${id}">0:00</span></button>`; return; }
+  if (recording && recording.id === id) { box.innerHTML = `<button type="button" class="recbtn on" data-stop="${id}">⏹ 講完了，按這裡停止 <span class="t" id="t-${id}">${tlabel(id, 0)}</span></button>`; return; }
   if (clips[id]) { box.innerHTML = `<div class="recok"><audio controls preload="metadata" src="${clips[id].url}"></audio><button type="button" class="sm" data-rec="${id}">重錄</button><button type="button" class="sm" data-del="${id}">刪除</button></div>${clips[id].sec < MINSEC && !QS.find(q => q.id === id).opt ? `<p class="hint" style="margin:0;color:#c0392b">這段只有 ${mmss(clips[id].sec)}，至少要 ${MINSEC} 秒，請按「重錄」多講一點</p>` : `<p class="hint" style="margin:0">✓ 已錄好 ${mmss(clips[id].sec)}，送出時會一起上傳</p>`}`; return; }
   box.innerHTML = `<button type="button" class="recbtn" data-rec="${id}">🎙 按這裡開始錄音</button>`;
 }
@@ -197,7 +199,7 @@ function startRec(id) {
     const mime = mimeOf();
     const mr = mime ? new MediaRecorder(stream, {mimeType: mime}) : new MediaRecorder(stream);
     const parts = []; const t0 = Date.now();
-    recording = {id, mr, stream, t0, tick: setInterval(() => { const s = Math.round((Date.now() - t0) / 1000); const t = $('t-' + id); if (t) t.textContent = mmss(s); if (s >= MAXSEC) stopRec(); }, 500)};
+    recording = {id, mr, stream, t0, tick: setInterval(() => { const s = Math.round((Date.now() - t0) / 1000); const t = $('t-' + id); if (t) t.textContent = tlabel(id, s); if (s >= MAXSEC) stopRec(); }, 500)};
     mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
     mr.onstop = () => {
       stream.getTracks().forEach(t => t.stop());
@@ -219,9 +221,16 @@ $('qs').addEventListener('click', e => {
   if (b.dataset.rec) startRec(b.dataset.rec);
   else if (b.dataset.stop) stopRec();
   else if (b.dataset.del) { URL.revokeObjectURL(clips[b.dataset.del].url); delete clips[b.dataset.del]; drawRec(b.dataset.del); }
-  else if (b.dataset.typ) { const t = $(b.dataset.typ); t.classList.toggle('hide'); b.textContent = t.classList.contains('hide') ? '不方便講話？改用打字' : '收起打字框'; if (!t.classList.contains('hide')) t.focus(); }
+  else if (b.dataset.typ) { const t = $(b.dataset.typ); t.classList.toggle('hide'); const c = $('c-' + b.dataset.typ); if (c) c.classList.toggle('hide', t.classList.contains('hide')); b.textContent = t.classList.contains('hide') ? '不方便講話？改用打字' : '收起打字框'; if (!t.classList.contains('hide')) t.focus(); }
 });
 
+$('qs').addEventListener('input', e => {
+  const c = $('c-' + e.target.id); if (!c) return;
+  const left = MINCHR - e.target.value.trim().length;
+  c.textContent = left > 0 ? '還差 ' + left + ' 個字' : '✓ 字數夠了，想多寫也可以';
+  c.classList.toggle('ok', left <= 0);
+  if (left <= 0) $('box-' + e.target.id).classList.remove('miss');
+});
 $('f').addEventListener('submit', e => {
   e.preventDefault();
   if (recording) { $('err').textContent = '還有一題正在錄音，請先按停止'; return; }
